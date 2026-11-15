@@ -1,12 +1,15 @@
 import json
 import os
 import random
+import time
 from google import genai
 import streamlit as st
 
 PLIK_BAZY = "baza.json"
 MODEL_AI = "gemini-3.8-flash"
+COOLDOWN_SLOWA = 10
 
+#wczytanie bazy 
 def wczytaj_baze():
     domyslne = [
         {"hanzi": "你好", "pinyin": "nǐ hǎo", "znaczenie": "Cześć", "waga": 1}
@@ -22,19 +25,47 @@ def wczytaj_baze():
             return domyslne
         return json.loads(tresc)
 
+        for s in dane:
+            if "ostatnio" not in s:
+                s["ostatnio"] = 0
+        return dane
+
 
 def zapisz_baze(dane):
     with open(PLIK_BAZY, "w", encoding="utf-8") as f:
         json.dump(dane, f, ensure_ascii=False, indent=2)
 
+#losowanie
 def wylosuj_slowo():
     slowa = st.session_state.slowka
-    wagi = [s["waga"] for s in slowa]
-    wybrane = random.choices(slowa, weights=wagi, k=1)[0]
+    historia = st.session_state.historia_sesji
+    teraz = time.time()
+
+    limit_historii = min(COOLDOWN_SLOWA, len(slowa) - 1)
+    ostatnie_hanzi = historia[-limit_historii:] if limit_historii > 0 else []
+
+    dostepne_slowa = [s for s in slowa if s["hanzi"] not in ostatnie_hanzi]
+    if not dostepne_slowa:
+        dostepne_slowa = slowa
+
+    wagi_koncowe = []
+    for s in dostepne_slowa:
+        ostatnio = s.get("ostatnio", 0)
+        if ostatnio == 0:
+            godziny_temu = 48.0
+        else:
+            godziny_temu = (teraz - ostatnio) / 3600.0
+        mnoznik_czasu = max(0.2, 1.0 + (godziny_temu / 12.0))
+
+        priorytet = (s["waga"] ** 2) * mnoznik_czasu
+        wagi_koncowe.append(priorytet)
+
+    wybrane = random.choices(dostepne_slowa, weights=wagi_koncowe, k=1)[0]
+
+    st.session_state.historia_sesji.append(wybrane["hanzi"])
     st.session_state.aktualne_slowo = wybrane
     st.session_state.pokaz_odpowiedz = False
     st.session_state.ai_feedback = ""
-    st.session_state.ciekawostki = ""
 
 def generuj_animacje_kresek(znaki):
     html_code = f"""
@@ -49,6 +80,7 @@ def generuj_animacje_kresek(znaki):
         const znaki = "{znaki}".split("");
         const container = document.getElementById("grid-container");
         const writers = [];
+        let aktualnyRunId = 0; // Token pilnujący, żeby stare animacje nie wchodziły w paradę
 
         znaki.forEach((znak, index) => {{
             const div = document.createElement("div");
@@ -70,13 +102,29 @@ def generuj_animacje_kresek(znaki):
         }});
 
         function animujPoKolei() {{
-            writers.forEach(w => w.hideCharacter());
+            // Zwiększamy ID uruchomienia - wszystkie poprzednie pętle natychmiast przestają być ważne
+            aktualnyRunId++;
+            const mojeRunId = aktualnyRunId;
+
+            // Zatrzymujemy bieżące rysowanie i czyścimy znaki
+            writers.forEach(w => {{
+                w.cancelQuiz();
+                w.hideCharacter();
+            }});
 
             function rysujNastepny(i) {{
+                // Jeśli w międzyczasie kliknięto przycisk ponownie, przerywamy tę starą ścieżkę!
+                if (mojeRunId !== aktualnyRunId) return;
                 if (i >= writers.length) return;
+
                 writers[i].animateCharacter({{
                     onComplete: function() {{
-                        setTimeout(() => rysujNastepny(i + 1), 300);
+                        if (mojeRunId !== aktualnyRunId) return;
+                        setTimeout(() => {{
+                            if (mojeRunId === aktualnyRunId) {{
+                                rysujNastepny(i + 1);
+                            }}
+                        }}, 300);
                     }}
                 }});
             }}
@@ -91,24 +139,26 @@ def generuj_animacje_kresek(znaki):
     except AttributeError:
         st.components.v1.html(html_code, height=220)
 
+#interfejs
 st.set_page_config(page_title="Nauka Chińskiego", page_icon="🀄", layout="centered")
 st.title("🀄 Inteligentne Fiszki – Chiński")
 
 if "slowka" not in st.session_state:
     st.session_state.slowka = wczytaj_baze()
+if "historia_sesji" not in st.session_state:
+    st.session_state.historia_sesji = []
 if "ai_feedback" not in st.session_state:
     st.session_state.ai_feedback = ""
-if "ciekawostki" not in st.session_state:
-    st.session_state.ciekawostki = ""
 
 with st.sidebar:
     st.header("⚙️ Ustawienia AI")
     api_key = st.text_input("Wklej swój klucz Gemini API:", type="password")
-    st.caption(f"Aktywny model: `{MODEL_AI}`")
+    st.caption(f"Model: `{MODEL_AI}`")
 
     st.divider()
     if st.button("🔄 Odśwież bazę z pliku JSON"):
         st.session_state.slowka = wczytaj_baze()
+        st.session_state.historia_sesji = []
         wylosuj_slowo()
         st.rerun()
 
@@ -148,17 +198,20 @@ else:
     with col1:
         if st.button("🔴 Nie umiem (+1)", use_container_width=True):
             slowo["waga"] = min(6, slowo["waga"] + 1)
+            slowo["ostatnio"] = time.time()
             zapisz_baze(st.session_state.slowka)
             wylosuj_slowo()
             st.rerun()
     with col2:
         if st.button("🟡 Poćwiczmy (bez zmian)", use_container_width=True):
+            slowo["ostatnio"] = time.time()
             zapisz_baze(st.session_state.slowka)
             wylosuj_slowo()
             st.rerun()
     with col3:
         if st.button("🟢 Umiem! (-1)", use_container_width=True):
             slowo["waga"] = max(1, slowo["waga"] - 1)
+            slowo["ostatnio"] = time.time()
             zapisz_baze(st.session_state.slowka)
             wylosuj_slowo()
             st.rerun()

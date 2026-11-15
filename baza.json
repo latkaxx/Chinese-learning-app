@@ -27,7 +27,7 @@
     "hanzi": "北京",
     "pinyin": "Běijīng",
     "znaczenie": "Pekin",
-    "waga": 4
+    "waga": 3
   },
   {
     "hanzi": "你好",
@@ -45,7 +45,7 @@
     "hanzi": "爸爸",
     "pinyin": "bàba",
     "znaczenie": "Tata",
-    "waga": 6
+    "waga": 5
   },
   {
     "hanzi": "哥哥",
@@ -69,7 +69,7 @@
     "hanzi": "他",
     "pinyin": "tā",
     "znaczenie": "On",
-    "waga": 4
+    "waga": 3
   },
   {
     "hanzi": "她",
@@ -147,7 +147,8 @@
     "hanzi": "百",
     "pinyin": "bǎi",
     "znaczenie": "Sto (100)",
-    "waga": 4
+    "waga": 4,
+    "ostatnio": 1794763696.187437
   },
   {
     "hanzi": "老师",
@@ -159,7 +160,8 @@
     "hanzi": "学生",
     "pinyin": "xuésheng",
     "znaczenie": "Uczeń / Student",
-    "waga": 3
+    "waga": 2,
+    "ostatnio": 1794763665.0554073
   },
   {
     "hanzi": "马",
@@ -171,7 +173,8 @@
     "hanzi": "谢谢",
     "pinyin": "xièxie",
     "znaczenie": "Dziękuję",
-    "waga": 4
+    "waga": 3,
+    "ostatnio": 1794763560.6264095
   },
   {
     "hanzi": "叫",
@@ -231,25 +234,27 @@
     "hanzi": "读",
     "pinyin": "dú",
     "znaczenie": "Czytać",
-    "waga": 5
+    "waga": 5,
+    "ostatnio": 1794763604.8266363
   },
   {
     "hanzi": "写",
     "pinyin": "xiě",
     "znaczenie": "Pisać",
-    "waga": 5
+    "waga": 4,
+    "ostatnio": 1794763506.2876668
   },
   {
     "hanzi": "去",
     "pinyin": "qù",
     "znaczenie": "Iść / Jechać",
-    "waga": 5
+    "waga": 4
   },
   {
     "hanzi": "吃",
     "pinyin": "chī",
     "znaczenie": "Jeść",
-    "waga": 5
+    "waga": 3
   },
   {
     "hanzi": "喝",
@@ -279,30 +284,33 @@
     "hanzi": "有",
     "pinyin": "yǒu",
     "znaczenie": "Mieć / Istnieć",
-    "waga": 5
+    "waga": 3,
+    "ostatnio": 1794763529.9980953
   },
   {
     "hanzi": "看",
     "pinyin": "kàn",
     "znaczenie": "Patrzeć / Oglądać / Czytać",
-    "waga": 5
+    "waga": 4
   },
   {
     "hanzi": "听",
     "pinyin": "tīng",
     "znaczenie": "Słuchać",
-    "waga": 6
+    "waga": 5,
+    "ostatnio": 1794763451.9555006
   },
   {
     "hanzi": "说",
     "pinyin": "shuō",
     "znaczenie": "Mówić",
-    "waga": 5
+    "waga": 5,
+    "ostatnio": 1794762848.2663627
   },
   {
     "hanzi": "天",
     "pinyin": "tiān",
     "znaczenie": "Niebo / Dzień",
-    "waga": 5
+    "waga": 4
   }
 ]
