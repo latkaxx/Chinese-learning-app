@@ -3,158 +3,183 @@
     "hanzi": "日",
     "pinyin": "rì",
     "znaczenie": "Słońce / Dzień",
-    "waga": 1
+    "waga": 1,
+    "ostatnio": 0
   },
   {
     "hanzi": "月",
     "pinyin": "yuè",
     "znaczenie": "Księżyc / Miesiąc",
-    "waga": 1
+    "waga": 1,
+    "ostatnio": 0
   },
   {
     "hanzi": "人",
     "pinyin": "rén",
     "znaczenie": "Człowiek / Osoba",
-    "waga": 1
+    "waga": 1,
+    "ostatnio": 0
   },
   {
     "hanzi": "中国",
     "pinyin": "Zhōngguó",
     "znaczenie": "Chiny",
-    "waga": 3
+    "waga": 3,
+    "ostatnio": 0
   },
   {
     "hanzi": "北京",
     "pinyin": "Běijīng",
     "znaczenie": "Pekin",
-    "waga": 3
+    "waga": 3,
+    "ostatnio": 1795902573.433103
   },
   {
     "hanzi": "你好",
     "pinyin": "nǐ hǎo",
     "znaczenie": "Cześć",
-    "waga": 2
+    "waga": 1,
+    "ostatnio": 1795266113.669074
   },
   {
     "hanzi": "妈妈",
     "pinyin": "māma",
     "znaczenie": "Mama",
-    "waga": 6
+    "waga": 4,
+    "ostatnio": 1795267132.4428027
   },
   {
     "hanzi": "爸爸",
     "pinyin": "bàba",
     "znaczenie": "Tata",
-    "waga": 5
+    "waga": 5,
+    "ostatnio": 1795902659.4549825
   },
   {
     "hanzi": "哥哥",
     "pinyin": "gēge",
     "znaczenie": "Starszy brat",
-    "waga": 6
+    "waga": 3,
+    "ostatnio": 1795267191.6660933
   },
   {
     "hanzi": "我",
     "pinyin": "wǒ",
     "znaczenie": "Ja",
-    "waga": 2
+    "waga": 2,
+    "ostatnio": 0
   },
   {
     "hanzi": "你",
     "pinyin": "nǐ",
     "znaczenie": "Ty",
-    "waga": 1
+    "waga": 1,
+    "ostatnio": 0
   },
   {
     "hanzi": "他",
     "pinyin": "tā",
     "znaczenie": "On",
-    "waga": 3
+    "waga": 2,
+    "ostatnio": 1794871194.187707
   },
   {
     "hanzi": "她",
     "pinyin": "tā",
     "znaczenie": "Ona",
-    "waga": 4
+    "waga": 3,
+    "ostatnio": 1795902751.4105804
   },
   {
     "hanzi": "一",
     "pinyin": "yī",
     "znaczenie": "Jeden (1)",
-    "waga": 1
+    "waga": 1,
+    "ostatnio": 0
   },
   {
     "hanzi": "二",
     "pinyin": "èr",
     "znaczenie": "Dwa (2)",
-    "waga": 1
+    "waga": 1,
+    "ostatnio": 0
   },
   {
     "hanzi": "三",
     "pinyin": "sān",
     "znaczenie": "Trzy (3)",
-    "waga": 1
+    "waga": 1,
+    "ostatnio": 0
   },
   {
     "hanzi": "四",
     "pinyin": "sì",
     "znaczenie": "Cztery (4)",
-    "waga": 1
+    "waga": 1,
+    "ostatnio": 0
   },
   {
     "hanzi": "五",
     "pinyin": "wǔ",
     "znaczenie": "Pięć (5)",
-    "waga": 1
+    "waga": 1,
+    "ostatnio": 0
   },
   {
     "hanzi": "六",
     "pinyin": "liù",
     "znaczenie": "Sześć (6)",
-    "waga": 1
+    "waga": 1,
+    "ostatnio": 0
   },
   {
     "hanzi": "七",
     "pinyin": "qī",
     "znaczenie": "Siedem (7)",
-    "waga": 1
+    "waga": 1,
+    "ostatnio": 0
   },
   {
     "hanzi": "八",
     "pinyin": "bā",
     "znaczenie": "Osiem (8)",
-    "waga": 1
+    "waga": 1,
+    "ostatnio": 0
   },
   {
     "hanzi": "九",
     "pinyin": "jiǔ",
     "znaczenie": "Dziewięć (9)",
-    "waga": 1
+    "waga": 1,
+    "ostatnio": 0
   },
   {
     "hanzi": "十",
     "pinyin": "shí",
     "znaczenie": "Dziesięć (10)",
-    "waga": 1
+    "waga": 1,
+    "ostatnio": 0
   },
   {
     "hanzi": "是",
     "pinyin": "shì",
     "znaczenie": "Być",
-    "waga": 3
+    "waga": 2,
+    "ostatnio": 1794871078.8207147
   },
   {
     "hanzi": "百",
     "pinyin": "bǎi",
     "znaczenie": "Sto (100)",
-    "waga": 4,
-    "ostatnio": 1794763696.187437
+    "waga": 3,
+    "ostatnio": 1795901598.1292715
   },
   {
     "hanzi": "老师",
     "pinyin": "lǎoshī",
     "znaczenie": "Nauczyciel",
-    "waga": 2
+    "waga": 1,
+    "ostatnio": 1795901690.8486676
   },
   {
     "hanzi": "学生",
@@ -167,7 +192,8 @@
     "hanzi": "马",
     "pinyin": "mǎ",
     "znaczenie": "Koń",
-    "waga": 3
+    "waga": 3,
+    "ostatnio": 0
   },
   {
     "hanzi": "谢谢",
@@ -180,137 +206,357 @@
     "hanzi": "叫",
     "pinyin": "jiào",
     "znaczenie": "Nazywać się / Wołać",
-    "waga": 2
+    "waga": 1,
+    "ostatnio": 1794871233.2803016
   },
   {
     "hanzi": "什么",
     "pinyin": "shénme",
     "znaczenie": "Co / Jaki",
-    "waga": 3
+    "waga": 3,
+    "ostatnio": 0
   },
   {
     "hanzi": "名字",
     "pinyin": "míngzi",
     "znaczenie": "Imię",
-    "waga": 4
+    "waga": 1,
+    "ostatnio": 1795902603.7562714
   },
   {
     "hanzi": "大",
     "pinyin": "dà",
     "znaczenie": "Duży",
-    "waga": 3
+    "waga": 3,
+    "ostatnio": 0
   },
   {
     "hanzi": "木",
     "pinyin": "mù",
     "znaczenie": "Drewno / Drzewo",
-    "waga": 3
+    "waga": 3,
+    "ostatnio": 0
   },
   {
     "hanzi": "口",
     "pinyin": "kǒu",
-    "znaczenie": "Usta / Otwór",
-    "waga": 1
+    "znaczenie": "Usta / Otwór / Klasyfikator dla członków rodziny",
+    "waga": 5,
+    "ostatnio": 1794957570.8175902
   },
   {
     "hanzi": "山",
     "pinyin": "shān",
     "znaczenie": "Góra",
-    "waga": 2
+    "waga": 2,
+    "ostatnio": 1795267471.4677305
   },
   {
     "hanzi": "小",
     "pinyin": "xiǎo",
     "znaczenie": "Mały",
-    "waga": 2
+    "waga": 2,
+    "ostatnio": 0
   },
   {
     "hanzi": "不",
     "pinyin": "bù",
     "znaczenie": "Nie (przeczenie)",
-    "waga": 2
+    "waga": 1,
+    "ostatnio": 1795265944.3021848
   },
   {
     "hanzi": "读",
     "pinyin": "dú",
     "znaczenie": "Czytać",
     "waga": 5,
-    "ostatnio": 1794763604.8266363
+    "ostatnio": 1795902400.1092722
   },
   {
     "hanzi": "写",
     "pinyin": "xiě",
     "znaczenie": "Pisać",
     "waga": 4,
-    "ostatnio": 1794763506.2876668
+    "ostatnio": 1795902498.069686
   },
   {
     "hanzi": "去",
     "pinyin": "qù",
     "znaczenie": "Iść / Jechać",
-    "waga": 4
+    "waga": 2,
+    "ostatnio": 1795265773.6563318
   },
   {
     "hanzi": "吃",
     "pinyin": "chī",
     "znaczenie": "Jeść",
-    "waga": 3
+    "waga": 3,
+    "ostatnio": 0
   },
   {
     "hanzi": "喝",
     "pinyin": "hē",
     "znaczenie": "Pić",
-    "waga": 5
+    "waga": 5,
+    "ostatnio": 1795267441.864941
   },
   {
     "hanzi": "爱",
     "pinyin": "ài",
     "znaczenie": "Kochać / Lubić",
-    "waga": 5
+    "waga": 5,
+    "ostatnio": 1795266637.8611958
   },
   {
     "hanzi": "喜欢",
     "pinyin": "xǐhuan",
     "znaczenie": "Lubić",
-    "waga": 6
+    "waga": 6,
+    "ostatnio": 1795901934.7343218
   },
   {
     "hanzi": "会",
     "pinyin": "huì",
     "znaczenie": "Potrafić / Umieć",
-    "waga": 5
+    "waga": 4,
+    "ostatnio": 1795267499.149737
   },
   {
     "hanzi": "有",
     "pinyin": "yǒu",
     "znaczenie": "Mieć / Istnieć",
-    "waga": 3,
-    "ostatnio": 1794763529.9980953
+    "waga": 2,
+    "ostatnio": 1794957615.2361848
   },
   {
     "hanzi": "看",
     "pinyin": "kàn",
     "znaczenie": "Patrzeć / Oglądać / Czytać",
-    "waga": 4
+    "waga": 4,
+    "ostatnio": 1794871363.021747
   },
   {
     "hanzi": "听",
     "pinyin": "tīng",
     "znaczenie": "Słuchać",
     "waga": 5,
-    "ostatnio": 1794763451.9555006
+    "ostatnio": 1795100117.3493304
   },
   {
     "hanzi": "说",
     "pinyin": "shuō",
     "znaczenie": "Mówić",
     "waga": 5,
-    "ostatnio": 1794762848.2663627
+    "ostatnio": 1795267052.4058163
   },
   {
     "hanzi": "天",
     "pinyin": "tiān",
     "znaczenie": "Niebo / Dzień",
-    "waga": 4
+    "waga": 1,
+    "ostatnio": 1795902733.4866433
+  },
+  {
+    "hanzi": "手机",
+    "pinyin": "shǒujī",
+    "znaczenie": "Telefon (komórkowy) / Telefon",
+    "waga": 5,
+    "ostatnio": 1795902723.303877
+  },
+  {
+    "hanzi": "您",
+    "pinyin": "nín",
+    "znaczenie": "Pan / Pani (oficjalne 'ty')",
+    "waga": 5,
+    "ostatnio": 1795902299.7592814
+  },
+  {
+    "hanzi": "们",
+    "pinyin": "men",
+    "znaczenie": "Sufiks liczby mnogiej",
+    "waga": 5,
+    "ostatnio": 0
+  },
+  {
+    "hanzi": "先生",
+    "pinyin": "xiānsheng",
+    "znaczenie": "Pan / Mąż",
+    "waga": 5,
+    "ostatnio": 1795100556.4265077
+  },
+  {
+    "hanzi": "女士",
+    "pinyin": "nǚshì",
+    "znaczenie": "Pani",
+    "waga": 4,
+    "ostatnio": 1795266482.6761856
+  },
+  {
+    "hanzi": "明天",
+    "pinyin": "míngtiān",
+    "znaczenie": "Jutro",
+    "waga": 5,
+    "ostatnio": 0
+  },
+  {
+    "hanzi": "昨天",
+    "pinyin": "zuótiān",
+    "znaczenie": "Wczoraj",
+    "waga": 5,
+    "ostatnio": 0
+  },
+  {
+    "hanzi": "上午",
+    "pinyin": "shàngwǔ",
+    "znaczenie": "Przedpołudnie / Rano",
+    "waga": 5,
+    "ostatnio": 0
+  },
+  {
+    "hanzi": "中午",
+    "pinyin": "zhōngwǔ",
+    "znaczenie": "Południe",
+    "waga": 5,
+    "ostatnio": 0
+  },
+  {
+    "hanzi": "下午",
+    "pinyin": "xiàwǔ",
+    "znaczenie": "Popołudnie",
+    "waga": 5,
+    "ostatnio": 0
+  },
+  {
+    "hanzi": "年",
+    "pinyin": "nián",
+    "znaczenie": "Rok",
+    "waga": 5,
+    "ostatnio": 0
+  },
+  {
+    "hanzi": "今天",
+    "pinyin": "jīntiān",
+    "znaczenie": "Dzisiaj",
+    "waga": 4,
+    "ostatnio": 1795902356.0751796
+  },
+  {
+    "hanzi": "波兰",
+    "pinyin": "Bōlán",
+    "znaczenie": "Polska",
+    "waga": 5,
+    "ostatnio": 0
+  },
+  {
+    "hanzi": "的",
+    "pinyin": "de",
+    "znaczenie": "Partykuła przynależności (czyjś / -owy)",
+    "waga": 5,
+    "ostatnio": 0
+  },
+  {
+    "hanzi": "汉语",
+    "pinyin": "Hànyǔ",
+    "znaczenie": "Język chiński (mandaryński)",
+    "waga": 5,
+    "ostatnio": 0
+  },
+  {
+    "hanzi": "谁",
+    "pinyin": "shéi / shuí",
+    "znaczenie": "Kto / Kogo / Komu",
+    "waga": 4,
+    "ostatnio": 1795902436.144868
+  },
+  {
+    "hanzi": "哪",
+    "pinyin": "nǎ",
+    "znaczenie": "Który / Jaki",
+    "waga": 5,
+    "ostatnio": 1795266190.8614988
+  },
+  {
+    "hanzi": "同学",
+    "pinyin": "tóngxué",
+    "znaczenie": "Kolega / Koleżanka z klasy",
+    "waga": 4,
+    "ostatnio": 1795100235.5539956
+  },
+  {
+    "hanzi": "朋友",
+    "pinyin": "péngyou",
+    "znaczenie": "Przyjaciel / Znajomy",
+    "waga": 5,
+    "ostatnio": 0
+  },
+  {
+    "hanzi": "眼镜",
+    "pinyin": "yǎnjìng",
+    "znaczenie": "Okulary",
+    "waga": 5,
+    "ostatnio": 0
+  },
+  {
+    "hanzi": "书",
+    "pinyin": "shū",
+    "znaczenie": "Książka",
+    "waga": 5,
+    "ostatnio": 0
+  },
+  {
+    "hanzi": "本子",
+    "pinyin": "běnzi",
+    "znaczenie": "Notatnik / Zeszyt",
+    "waga": 5,
+    "ostatnio": 0
+  },
+  {
+    "hanzi": "笔",
+    "pinyin": "bǐ",
+    "znaczenie": "Długopis / Ołówek (coś do pisania)",
+    "waga": 5,
+    "ostatnio": 0
+  },
+  {
+    "hanzi": "个",
+    "pinyin": "gè",
+    "znaczenie": "Klasyfikator ogólny (np. do ludzi/rzeczy)",
+    "waga": 5,
+    "ostatnio": 0
+  },
+  {
+    "hanzi": "呢",
+    "pinyin": "ne",
+    "znaczenie": "Partykuła pytająca (np. 你呢? - A ty?)",
+    "waga": 5,
+    "ostatnio": 0
+  },
+  {
+    "hanzi": "家",
+    "pinyin": "jiā",
+    "znaczenie": "Rodzina / Dom",
+    "waga": 5,
+    "ostatnio": 0
+  },
+  {
+    "hanzi": "高兴",
+    "pinyin": "gāoxìng",
+    "znaczenie": "Szczęśliwy / Zadowolony",
+    "waga": 5,
+    "ostatnio": 0
+  },
+  {
+    "hanzi": "和",
+    "pinyin": "hé",
+    "znaczenie": "I / Oraz (spójnik)",
+    "waga": 5,
+    "ostatnio": 0
+  },
+  {
+    "hanzi": "没",
+    "pinyin": "méi",
+    "znaczenie": "Nie (przeczenie do 有 / przeszłości)",
+    "waga": 5,
+    "ostatnio": 0
   }
 ]

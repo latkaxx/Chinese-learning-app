@@ -9,6 +9,49 @@ PLIK_BAZY = "baza.json"
 MODEL_AI = "gemini-3.8-flash"
 COOLDOWN_SLOWA = 10
 
+def ujednolic_baze(dane):
+    unikalne = {}
+    scalono_licznik = 0
+
+    for wpis in dane:
+        znak = wpis["hanzi"].strip()
+        wpis["hanzi"] = znak
+        if "ostatnio" not in wpis:
+            wpis["ostatnio"] = 0
+
+        if znak not in unikalne:
+            unikalne[znak] = wpis
+        else:
+            scalono_licznik += 1
+            istniejacy = unikalne[znak]
+
+            # 1. Łączymy znaczenia, jeśli są różne
+            stare_znaczenia = [z.strip() for z in istniejacy["znaczenie"].split("/")]
+            nowe_znaczenia = [z.strip() for z in wpis["znaczenie"].split("/")]
+            for nz in nowe_znaczenia:
+                if nz and nz not in stare_znaczenia:
+                    stare_znaczenia.append(nz)
+            istniejacy["znaczenie"] = " / ".join(stare_znaczenia)
+
+            # 2. Łączymy pinyin, jeśli zapisano inny wariant (np. shéi vs shuí)
+            stare_pinyin = [p.strip() for p in istniejacy["pinyin"].split("/")]
+            nowe_pinyin = [p.strip() for p in wpis["pinyin"].split("/")]
+            for np_ in nowe_pinyin:
+                if np_ and np_ not in stare_pinyin:
+                    stare_pinyin.append(np_)
+            istniejacy["pinyin"] = " / ".join(stare_pinyin)
+
+            # 3. Bierzemy wyższą wagę trudności i nowszą datę powtórki
+            istniejacy["waga"] = max(istniejacy.get("waga", 5), wpis.get("waga", 5))
+            istniejacy["ostatnio"] = max(istniejacy.get("ostatnio", 0), wpis.get("ostatnio", 0))
+
+    wynik = list(unikalne.values())
+    if scalono_licznik > 0:
+        zapisz_baze(wynik)
+        st.toast(f"🧹 Ujednolicono bazę: scalono {scalono_licznik} duplikat(y)!", icon="✅")
+
+    return wynik
+
 #wczytanie bazy 
 def wczytaj_baze():
     domyslne = [
@@ -23,12 +66,8 @@ def wczytaj_baze():
         if not tresc:
             zapisz_baze(domyslne)
             return domyslne
-        return json.loads(tresc)
-
-        for s in dane:
-            if "ostatnio" not in s:
-                s["ostatnio"] = 0
-        return dane
+        dane = json.loads(tresc)
+        return ujednolic_baze(dane)
 
 
 def zapisz_baze(dane):
@@ -218,9 +257,12 @@ else:
 
 st.markdown("---")
 st.subheader("🤖 Trener AI: Ułóż zdanie z tym słowem")
-zdanie_uzytkownika = st.text_input(
+etykieta_pola = (
     f"Napisz zdanie po chińsku używając słowa '{slowo['hanzi']}' ({slowo['znaczenie']}):"
+    if st.session_state.pokaz_odpowiedz
+    else f"Napisz zdanie po chińsku używając słowa oznaczającego '{slowo['znaczenie']}':"
 )
+zdanie_uzytkownika = st.text_input(etykieta_pola)
 
 if st.button("Sprawdź moje zdanie ✨"):
     if not api_key:
