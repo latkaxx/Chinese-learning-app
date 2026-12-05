@@ -32,7 +32,7 @@
     "pinyin": "Běijīng",
     "znaczenie": "Pekin",
     "waga": 3,
-    "ostatnio": 1795902573.433103
+    "ostatnio": 1796499448.0218825
   },
   {
     "hanzi": "你好",
@@ -46,14 +46,14 @@
     "pinyin": "māma",
     "znaczenie": "Mama",
     "waga": 4,
-    "ostatnio": 1795267132.4428027
+    "ostatnio": 1796494272.5290885
   },
   {
     "hanzi": "爸爸",
     "pinyin": "bàba",
     "znaczenie": "Tata",
     "waga": 5,
-    "ostatnio": 1795902659.4549825
+    "ostatnio": 1796499619.388541
   },
   {
     "hanzi": "哥哥",
@@ -80,8 +80,8 @@
     "hanzi": "他",
     "pinyin": "tā",
     "znaczenie": "On",
-    "waga": 2,
-    "ostatnio": 1794871194.187707
+    "waga": 1,
+    "ostatnio": 1796489612.8710651
   },
   {
     "hanzi": "她",
@@ -186,7 +186,7 @@
     "pinyin": "xuésheng",
     "znaczenie": "Uczeń / Student",
     "waga": 2,
-    "ostatnio": 1794763665.0554073
+    "ostatnio": 1796499809.504338
   },
   {
     "hanzi": "马",
@@ -200,7 +200,7 @@
     "pinyin": "xièxie",
     "znaczenie": "Dziękuję",
     "waga": 3,
-    "ostatnio": 1794763560.6264095
+    "ostatnio": 1796499529.8512113
   },
   {
     "hanzi": "叫",
@@ -277,7 +277,7 @@
     "pinyin": "xiě",
     "znaczenie": "Pisać",
     "waga": 4,
-    "ostatnio": 1795902498.069686
+    "ostatnio": 1796489520.287506
   },
   {
     "hanzi": "去",
@@ -298,7 +298,7 @@
     "pinyin": "hē",
     "znaczenie": "Pić",
     "waga": 5,
-    "ostatnio": 1795267441.864941
+    "ostatnio": 1796494179.2052662
   },
   {
     "hanzi": "爱",
@@ -319,7 +319,7 @@
     "pinyin": "huì",
     "znaczenie": "Potrafić / Umieć",
     "waga": 4,
-    "ostatnio": 1795267499.149737
+    "ostatnio": 1796500015.7603762
   },
   {
     "hanzi": "有",
@@ -333,7 +333,7 @@
     "pinyin": "kàn",
     "znaczenie": "Patrzeć / Oglądać / Czytać",
     "waga": 4,
-    "ostatnio": 1794871363.021747
+    "ostatnio": 1796499379.9628677
   },
   {
     "hanzi": "听",
@@ -346,8 +346,8 @@
     "hanzi": "说",
     "pinyin": "shuō",
     "znaczenie": "Mówić",
-    "waga": 5,
-    "ostatnio": 1795267052.4058163
+    "waga": 4,
+    "ostatnio": 1796500687.6523776
   },
   {
     "hanzi": "天",
@@ -361,14 +361,14 @@
     "pinyin": "shǒujī",
     "znaczenie": "Telefon (komórkowy) / Telefon",
     "waga": 5,
-    "ostatnio": 1795902723.303877
+    "ostatnio": 1796489363.4038787
   },
   {
     "hanzi": "您",
     "pinyin": "nín",
     "znaczenie": "Pan / Pani (oficjalne 'ty')",
     "waga": 5,
-    "ostatnio": 1795902299.7592814
+    "ostatnio": 1796494333.687651
   },
   {
     "hanzi": "们",
@@ -382,14 +382,14 @@
     "pinyin": "xiānsheng",
     "znaczenie": "Pan / Mąż",
     "waga": 5,
-    "ostatnio": 1795100556.4265077
+    "ostatnio": 1796500598.3178308
   },
   {
     "hanzi": "女士",
     "pinyin": "nǚshì",
     "znaczenie": "Pani",
     "waga": 4,
-    "ostatnio": 1795266482.6761856
+    "ostatnio": 1796494435.4919534
   },
   {
     "hanzi": "明天",
@@ -445,14 +445,14 @@
     "pinyin": "Bōlán",
     "znaczenie": "Polska",
     "waga": 5,
-    "ostatnio": 0
+    "ostatnio": 1796494514.2361805
   },
   {
     "hanzi": "的",
     "pinyin": "de",
     "znaczenie": "Partykuła przynależności (czyjś / -owy)",
     "waga": 5,
-    "ostatnio": 0
+    "ostatnio": 1796499573.1499238
   },
   {
     "hanzi": "汉语",
@@ -465,22 +465,22 @@
     "hanzi": "谁",
     "pinyin": "shéi / shuí",
     "znaczenie": "Kto / Kogo / Komu",
-    "waga": 4,
-    "ostatnio": 1795902436.144868
+    "waga": 3,
+    "ostatnio": 1796489668.654826
   },
   {
     "hanzi": "哪",
     "pinyin": "nǎ",
     "znaczenie": "Który / Jaki",
-    "waga": 5,
-    "ostatnio": 1795266190.8614988
+    "waga": 4,
+    "ostatnio": 1796489579.5697339
   },
   {
     "hanzi": "同学",
     "pinyin": "tóngxué",
     "znaczenie": "Kolega / Koleżanka z klasy",
-    "waga": 4,
-    "ostatnio": 1795100235.5539956
+    "waga": 3,
+    "ostatnio": 1796500076.7519543
   },
   {
     "hanzi": "朋友",
@@ -493,8 +493,8 @@
     "hanzi": "眼镜",
     "pinyin": "yǎnjìng",
     "znaczenie": "Okulary",
-    "waga": 5,
-    "ostatnio": 0
+    "waga": 6,
+    "ostatnio": 1796499919.2155786
   },
   {
     "hanzi": "书",
@@ -542,8 +542,8 @@
     "hanzi": "高兴",
     "pinyin": "gāoxìng",
     "znaczenie": "Szczęśliwy / Zadowolony",
-    "waga": 5,
-    "ostatnio": 0
+    "waga": 6,
+    "ostatnio": 1796499711.2246532
   },
   {
     "hanzi": "和",

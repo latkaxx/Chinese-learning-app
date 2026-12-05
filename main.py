@@ -25,7 +25,6 @@ def ujednolic_baze(dane):
             scalono_licznik += 1
             istniejacy = unikalne[znak]
 
-            # 1. Łączymy znaczenia, jeśli są różne
             stare_znaczenia = [z.strip() for z in istniejacy["znaczenie"].split("/")]
             nowe_znaczenia = [z.strip() for z in wpis["znaczenie"].split("/")]
             for nz in nowe_znaczenia:
@@ -33,7 +32,6 @@ def ujednolic_baze(dane):
                     stare_znaczenia.append(nz)
             istniejacy["znaczenie"] = " / ".join(stare_znaczenia)
 
-            # 2. Łączymy pinyin, jeśli zapisano inny wariant (np. shéi vs shuí)
             stare_pinyin = [p.strip() for p in istniejacy["pinyin"].split("/")]
             nowe_pinyin = [p.strip() for p in wpis["pinyin"].split("/")]
             for np_ in nowe_pinyin:
@@ -41,14 +39,13 @@ def ujednolic_baze(dane):
                     stare_pinyin.append(np_)
             istniejacy["pinyin"] = " / ".join(stare_pinyin)
 
-            # 3. Bierzemy wyższą wagę trudności i nowszą datę powtórki
             istniejacy["waga"] = max(istniejacy.get("waga", 5), wpis.get("waga", 5))
             istniejacy["ostatnio"] = max(istniejacy.get("ostatnio", 0), wpis.get("ostatnio", 0))
 
     wynik = list(unikalne.values())
     if scalono_licznik > 0:
         zapisz_baze(wynik)
-        st.toast(f"🧹 Ujednolicono bazę: scalono {scalono_licznik} duplikat(y)!", icon="✅")
+        st.toast(f"Ujednolicono bazę: scalono {scalono_licznik} duplikat(y)!", icon="✅")
 
     return wynik
 
@@ -76,6 +73,9 @@ def zapisz_baze(dane):
 
 #losowanie
 def wylosuj_slowo():
+    if "historia_sesji" not in st.session_state:
+        st.session_state.historia_sesji = []
+
     slowa = st.session_state.slowka
     historia = st.session_state.historia_sesji
     teraz = time.time()
@@ -90,12 +90,8 @@ def wylosuj_slowo():
     wagi_koncowe = []
     for s in dostepne_slowa:
         ostatnio = s.get("ostatnio", 0)
-        if ostatnio == 0:
-            godziny_temu = 48.0
-        else:
-            godziny_temu = (teraz - ostatnio) / 3600.0
+        godziny_temu = 48.0 if ostatnio == 0 else (teraz - ostatnio) / 3600.0
         mnoznik_czasu = max(0.2, 1.0 + (godziny_temu / 12.0))
-
         priorytet = (s["waga"] ** 2) * mnoznik_czasu
         wagi_koncowe.append(priorytet)
 
@@ -105,6 +101,74 @@ def wylosuj_slowo():
     st.session_state.aktualne_slowo = wybrane
     st.session_state.pokaz_odpowiedz = False
     st.session_state.ai_feedback = ""
+
+def wygeneruj_quiz_sesji(api_key=""):
+    wszystkie_slowa = st.session_state.slowka
+    unikalne_hanzi = list(dict.fromkeys(st.session_state.historia_sesji))
+    slowa_sesji = [s for s in wszystkie_slowa if s["hanzi"] in unikalne_hanzi]
+
+    if len(slowa_sesji) < 2:
+        return [], []
+
+    do_przepytania = list(slowa_sesji)
+    random.shuffle(do_przepytania)
+
+    pytania = []
+    for i, cel in enumerate(do_przepytania):
+        inne = [s for s in wszystkie_slowa if s["hanzi"] != cel["hanzi"]]
+        falszywe = random.sample(inne, min(3, len(inne)))
+
+        if i % 2 == 0:
+            opcje = [cel["hanzi"]] + [f["hanzi"] for f in falszywe]
+            random.shuffle(opcje)
+            pytania.append(
+                {
+                    "pytanie": f"Który znak oznacza: **{cel['znaczenie']}**?",
+                    "opcje": opcje,
+                    "poprawna": cel["hanzi"],
+                    "wyjasnienie": f"{cel['hanzi']} ({cel['pinyin']}) = {cel['znaczenie']}",
+                }
+            )
+        else:
+            opcje = [cel["znaczenie"]] + [f["znaczenie"] for f in falszywe]
+            random.shuffle(opcje)
+            pytania.append(
+                {
+                    "pytanie": f"Co oznacza znak: **{cel['hanzi']}**?",
+                    "opcje": opcje,
+                    "poprawna": cel["znaczenie"],
+                    "wyjasnienie": f"{cel['hanzi']} ({cel['pinyin']}) = {cel['znaczenie']}",
+                }
+            )
+
+    zdania_pl = []
+    if api_key:
+        try:
+            client = genai.Client(api_key=api_key)
+            cala_baza_str = ", ".join(
+                [f"{s['hanzi']} ({s['znaczenie']})" for s in wszystkie_slowa]
+            )
+            sesja_str = ", ".join([s["hanzi"] for s in slowa_sesji])
+            prompt = f"""
+            Jesteś nauczycielem języka chińskiego (mandaryńskiego).
+            Oto cała baza słówek, które zna uczeń: {cala_baza_str}.
+            Słówka ćwiczone dzisiaj (warto wpleść przynajmniej część z nich): {sesja_str}.
+
+            Ułóż DWA krótkie, naturalne zdania PO POLSKU, które uczeń będzie mógł przetłumaczyć na chiński,
+            korzystając w maksymalnym stopniu ze słów z powyższej bazy (możesz użyć też podstawowych zaimków jak ja/ty/on, jeśli brakuje ich w bazie).
+            Nie podawaj tłumaczenia na chiński!
+            Zwróć wynik WYŁĄCZNIE jako czystą listę JSON bez znaczników markdown:
+            ["Pierwsze zdanie po polsku.", "Drugie zdanie po polsku."]
+            """
+            res = client.models.generate_content(model=MODEL_AI, contents=prompt)
+            czysty_json = (
+                res.text.strip().removeprefix("```json").removesuffix("```").strip()
+            )
+            zdania_pl = json.loads(czysty_json)
+        except Exception:
+            zdania_pl = []
+
+    return pytania, zdania_pl
 
 def generuj_animacje_kresek(znaki):
     html_code = f"""
@@ -195,15 +259,120 @@ with st.sidebar:
     st.caption(f"Model: `{MODEL_AI}`")
 
     st.divider()
+    unikalne_dzis = len(set(st.session_state.historia_sesji))
+    st.metric("Przećwiczone w tej sesji", f"{unikalne_dzis} słów")
+
+    if st.button("🏁 Kończysz na dzisiaj? Rozwiąż quiz!", use_container_width=True, type="primary"):
+        if unikalne_dzis < 2:
+            st.warning("Przećwicz najpierw przynajmniej 2 różne słówka w tej sesji!")
+        else:
+            with st.spinner("Układam quiz ze wszystkich słów z tej sesji..."):
+                pytania, zdania_pl = wygeneruj_quiz_sesji(api_key)
+                st.session_state.pytania_quizu = pytania
+                st.session_state.zdania_tlumaczenie = zdania_pl
+                st.session_state.ocena_tlumaczen = ""
+                st.session_state.tryb_quizu = True
+                st.session_state.quiz_sprawdzony = False
+                st.rerun()
+
+    st.divider()
     if st.button("🔄 Odśwież bazę z pliku JSON"):
         st.session_state.slowka = wczytaj_baze()
         st.session_state.historia_sesji = []
         wylosuj_slowo()
         st.rerun()
 
-    st.subheader("📊 Twoje słówka i wagi")
+    st.subheader(f"📊 Twoje słówka ({len(st.session_state.slowka)})")
     for s in st.session_state.slowka:
         st.write(f"**{s['hanzi']}** ({s['znaczenie']}) – trudność: {s['waga']}/6")
+
+if st.session_state.get("tryb_quizu", False):
+    st.markdown("---")
+    pytania = st.session_state.get("pytania_quizu", [])
+    zdania_pl = st.session_state.get("zdania_tlumaczenie", [])
+    st.header(f"🏁 Quiz podsumowujący sesję ({len(pytania)} pytań + tłumaczenia)")
+
+    odpowiedzi_uzytkownika = {}
+    for idx, p in enumerate(pytania):
+        st.subheader(f"Pytanie {idx + 1}:")
+        st.markdown(p["pytanie"])
+        odpowiedzi_uzytkownika[idx] = st.radio(
+            "Wybierz odpowiedź:",
+            p["opcje"],
+            key=f"quiz_q_{idx}",
+            index=None,
+            label_visibility="collapsed",
+        )
+        st.markdown("---")
+
+    odpowiedzi_tlumaczenia = {}
+    if zdania_pl:
+        st.subheader("✍️ Część otwarta: Przetłumacz na chiński")
+        for t_idx, zdanie in enumerate(zdania_pl):
+            st.markdown(f"**Zdanie {t_idx + 1}:** {zdanie}")
+            odpowiedzi_tlumaczenia[t_idx] = st.text_input(
+                f"Twoje tłumaczenie (Hanzi) dla zdania {t_idx + 1}:",
+                key=f"quiz_trans_{t_idx}",
+            )
+        st.markdown("---")
+
+    col_q1, col_q2 = st.columns(2)
+    with col_q1:
+        if st.button("✅ Sprawdź wyniki", use_container_width=True, type="primary"):
+            st.session_state.quiz_sprawdzony = True
+            if zdania_pl and api_key:
+                with st.spinner("Nauczyciel AI sprawdza Twoje tłumaczenia..."):
+                    try:
+                        client = genai.Client(api_key=api_key)
+                        pary_str = ""
+                        for t_idx, zdanie in enumerate(zdania_pl):
+                            odp_ucz = odpowiedzi_tlumaczenia.get(t_idx, "").strip() or "(brak odpowiedzi)"
+                            pary_str += f"\n{t_idx + 1}. Polski: '{zdanie}' -> Uczeń napisał: '{odp_ucz}'"
+
+                        prompt_sprawdz = f"""
+                        Jesteś przyjaznym nauczycielem języka chińskiego (mandaryńskiego).
+                        Sprawdź tłumaczenia ucznia z polskiego na chiński:
+                        {pary_str}
+
+                        Dla każdego zdania krótko po polsku:
+                        - Oceń, czy tłumaczenie jest poprawne gramatycznie i znaczeniowo.
+                        - Jeśli są błędy (lub brak odpowiedzi), podaj poprawną, naturalną wersję (Hanzi + Pinyin).
+                        - Jeśli jest dobrze, pochwal i ewentualnie pokaż inny naturalny sposób powiedzenia tego samego (Hanzi + Pinyin).
+                        """
+                        res = client.models.generate_content(
+                            model=MODEL_AI, contents=prompt_sprawdz
+                        )
+                        st.session_state.ocena_tlumaczen = res.text
+                    except Exception as e:
+                        st.session_state.ocena_tlumaczen = f"Nie udało się sprawdzić tłumaczeń: {e}"
+
+    with col_q2:
+        if st.button("⬅️ Wróć do fiszek", use_container_width=True):
+            st.session_state.tryb_quizu = False
+            st.rerun()
+
+    if st.session_state.get("quiz_sprawdzony", False):
+        punkty = 0
+        for idx, p in enumerate(pytania):
+            wybor = odpowiedzi_uzytkownika.get(idx)
+            if wybor == p["poprawna"]:
+                punkty += 1
+                st.success(f"Pytanie {idx + 1}: Brawo! ({p['wyjasnienie']})")
+            else:
+                st.error(
+                    f"Pytanie {idx + 1}: Twój wybór: '{wybor}'. Poprawna odpowiedź: **{p['poprawna']}** ({p['wyjasnienie']})"
+                )
+
+        st.markdown(f"## Wynik z zamkniętych pytań: **{punkty} / {len(pytania)}**")
+
+        if st.session_state.get("ocena_tlumaczen"):
+            st.subheader("🤖 Ocena Twoich tłumaczeń:")
+            st.info(st.session_state.ocena_tlumaczen)
+
+        if punkty == len(pytania):
+            st.balloons()
+
+    st.stop()
 
 if "aktualne_slowo" not in st.session_state:
     wylosuj_slowo()
@@ -254,6 +423,7 @@ else:
             zapisz_baze(st.session_state.slowka)
             wylosuj_slowo()
             st.rerun()
+
 
 st.markdown("---")
 st.subheader("🤖 Trener AI: Ułóż zdanie z tym słowem")
